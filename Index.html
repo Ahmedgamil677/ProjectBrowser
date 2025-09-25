@@ -1,0 +1,92 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Project Browser</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Your custom styles (ensure the filename matches) -->
+    <link rel="stylesheet" href="/Styles.css" />
+</head>
+<body class="bg-dark text-light">
+
+    <header class="header py-4 text-center">
+        <div class="container">
+            <h1 class="h3 mb-1">Project Browser</h1>
+            <p class="subtitle mb-0 text-muted">Browse projects and leave short feedback — be kind, be specific.</p>
+        </div>
+    </header>
+
+    <main id="app" class="container my-4">
+
+        <section id="projects" class="row g-3"></section>
+    </main>
+
+    <!-- Canonical Bootstrap Modal -->
+    <div class="modal fade" id="projectModal"  hidden>
+
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bg-dark text-light border-0"> 
+            <div class="modal-header">
+                <h5 class="modal-title" id="projectModalLabel">Project</h5>
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <!-- Project details will be injected here -->
+                <div id="projectDetail"></div>
+
+                <hr class="border-secondary" />
+
+                <!-- Feedback form -->
+                <form id="feedbackForm" class="needs-validation" novalidate>
+                    <h6 class="mb-2">Leave feedback</h6>
+
+                    <div class="mb-2">
+                        <input type="text" id="name" class="form-control form-control-sm" placeholder="Your name (optional)" />
+                    </div>
+
+                    <div class="mb-2">
+                        <textarea id="comment" class="form-control form-control-sm" placeholder="Short constructive comment" required maxlength="500" rows="3"></textarea>
+                        <div class="invalid-feedback">Please enter a short constructive comment.</div>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-2">
+                        <button type="submit" class="btn btn-success btn-sm">Send Feedback</button>
+                        <div id="feedbackMessage" role="status" class="text-muted small"></div>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+    </div>
+    <script>
+        document.addEventListener('click', function (e) {
+            // target any .btn-close that should hide its closest modal
+            const btn = e.target.closest('.btn-close');
+            if (!btn) return;
+
+            const modalEl = btn.closest('.modal');
+            if (!modalEl) return;
+
+            // Bootstrap 5: get instance or create one
+            const instance = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+            instance.hide();
+        });
+    </script>
+
+    <!-- Bootstrap JS bundle (includes Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
+
+    <!-- SPA script (deferred so DOM + Bootstrap are ready) -->
+    <script src="/app.js" defer></script>
+
+</body>
+</html>
